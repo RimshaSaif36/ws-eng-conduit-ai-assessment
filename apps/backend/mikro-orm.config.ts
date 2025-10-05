@@ -6,10 +6,12 @@ import { Migrator } from '@mikro-orm/migrations';
 import { EntityGenerator } from '@mikro-orm/entity-generator';
 import { SeedManager } from '@mikro-orm/seeder';
 import { join } from 'path';
+
 import { User } from './src/user/user.entity';
 import { Tag } from './src/tag/tag.entity';
 import { Article } from './src/article/article.entity';
 import { Comment } from './src/article/comment.entity';
+import { Roster } from './src/roster/roster.entity';  // ✅ Add this line
 import { InitialMigration } from './src/migrations/InitialMigration';
 
 export default defineConfig({
@@ -26,7 +28,7 @@ export default defineConfig({
       },
     ],
   },
-  entities: [User, Tag, Article, Comment],
+  entities: [User, Tag, Article, Comment, Roster], // ✅ Add Roster here
   discovery: { disableDynamicFileAccess: true },
   seeder: {
     pathTs: join(__dirname, 'src', 'seeders'),
